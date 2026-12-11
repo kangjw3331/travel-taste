@@ -1,0 +1,16 @@
+# API 인증키는 절대 GitHub에 올리지 않는다
+.env
+
+# 내려받은 원본 데이터
+data/raw/
+
+# Python이 자동으로 만드는 파일
+__pycache__/
+*.pyc
+
+# Windows가 자동으로 만드는 파일
+Thumbs.db
+desktop.ini
+
+# 개인 정보가 들어 있어 공개 저장소에 올리지 않음 (내 컴퓨터에만 둠)
+CLAUDE.md

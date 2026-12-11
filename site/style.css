@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+  background: #f4f1ea;
+  color: #222;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 32px 20px 60px;
+}
+
+h1 { font-size: 28px; margin: 0 0 12px; }
+h2 { font-size: 19px; margin: 28px 0 8px; }
+.lead { font-size: 17px; }
+.hint { color: #666; font-size: 14px; margin: 4px 0 10px; }
+.note { color: #999; font-size: 13px; margin-top: 28px; }
+.badge { background: #fff; border-radius: 10px; padding: 10px 14px; }
+
+button {
+  font: inherit;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  background: #1f6f5c;
+  color: #fff;
+  cursor: pointer;
+  margin-top: 8px;
+}
+button:hover { background: #185a4a; }
+button.ghost { background: transparent; color: #1f6f5c; border: 1px solid #1f6f5c; }
+
+.progress { margin: 0; color: #666; }
+.bar { height: 6px; background: #ddd; border-radius: 3px; overflow: hidden; }
+.bar div { height: 100%; background: #1f6f5c; }
+
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.card {
+  background: #fff;
+  color: #222;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 28px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-height: 200px;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.card:hover { background: #fff; border-color: #1f6f5c; }
+.card .emoji { font-size: 64px; line-height: 1; }
+
+.taste { background: #fff; border-radius: 12px; padding: 12px 14px; }
+.dim { display: grid; grid-template-columns: 80px 1fr 48px; align-items: center; gap: 8px; font-size: 14px; }
+.track { position: relative; height: 10px; background: #eee; border-radius: 5px; }
+.track::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: #999; }
+.fill { position: absolute; top: 0; bottom: 0; border-radius: 5px; }
+.fill.pos { left: 50%; background: #2e9e6e; }
+.fill.neg { right: 50%; background: #e08a3c; }
+.dval { text-align: right; color: #666; font-variant-numeric: tabular-nums; }
+
+.places { padding: 0; list-style: none; counter-reset: n; }
+.places li {
+  display: flex; gap: 12px; align-items: center;
+  background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 8px;
+}
+.places .emoji { font-size: 32px; }
+.places small { color: #777; }
+
+.share { display: flex; gap: 8px; }
+.share input { flex: 1; font-size: 13px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; min-width: 0; }
+.share button { margin-top: 0; }
+
+@media (max-width: 420px) {
+  .card .emoji { font-size: 48px; }
+  .card { min-height: 160px; }
+}
