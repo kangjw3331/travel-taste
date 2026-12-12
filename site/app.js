@@ -98,7 +98,7 @@ let notChosen = [];
 function showIntro() {
   let html = `<h1>우리 어디 갈까?</h1>
     <p class="lead">그림 카드 두 장 중 더 끌리는 쪽을 <b>12번</b> 고르면,<br>
-    친구들 모두가 좋아할 부산·경남 여행지를 찾아줘요.</p>`;
+    친구들 모두가 좋아할 전국 여행지를 찾아줘요.</p>`;
   if (people.length === 0) {
     html += `<p>먼저 골라 보고, 나온 링크를 친구에게 보내세요.</p>`;
   } else {
@@ -157,7 +157,6 @@ function tasteBars(v) {
 }
 
 function showResult(mine) {
-  const ranked = recommend(people).slice(0, 5);
   const link = linkFor(people);
   let html = `<h1>추천 결과</h1>
     <p class="badge">참여한 사람 <b>${people.length}명</b>의 취향을 합쳤어요.</p>`;
@@ -169,14 +168,11 @@ function showResult(mine) {
   }
 
   html += `<h2>모두가 만족할 곳 TOP 5</h2>
-    <p class="hint">각 여행지에서 <b>가장 덜 좋아하는 사람의 점수</b>로 순위를 매겼어요.</p><ol class="places">`;
-  for (const r of ranked) {
-    const each = r.each.map((s, i) => `${i + 1}번 ${s >= 0 ? "+" : ""}${s.toFixed(2)}`).join(" · ");
-    html += `<li><span class="emoji">${r.place.emoji}</span>
-      <div><b>${r.place.name}</b> <small>${r.place.region}</small><br>
-      <small>최저 점수 ${r.score >= 0 ? "+" : ""}${r.score.toFixed(2)} (${each})</small></div></li>`;
-  }
-  html += `</ol>`;
+    <p class="hint">각 여행지에서 <b>가장 덜 좋아하는 사람의 점수</b>로 순위를 매겼어요.<br>
+    갈 수 있는 지역을 골라 보세요.</p>
+    <div class="areas">${["전국"].concat(AREAS).map(a =>
+      `<button class="chip${a === "전국" ? " on" : ""}" data-area="${a}">${a}</button>`).join("")}</div>
+    <ol class="places" id="recs"></ol>`;
 
   html += `<h2>다음 친구에게 보내기</h2>
     <p class="hint">아래 링크에 지금까지의 취향이 담겨 있어요. 친구가 이 링크로 고르면 결과가 합쳐져요.<br>
@@ -185,8 +181,28 @@ function showResult(mine) {
     <button id="copy">복사</button></div>
     <p id="copied" class="hint"></p>
     <button id="restart" class="ghost">처음 화면으로</button>
-    <p class="note">⚠ 시제품: 여행지 10곳과 모든 점수는 임시 예시예요.</p>`;
+    <p class="note">⚠ 시제품: 여행지 25곳의 점수는 모두 임시 예시예요.</p>`;
   app.innerHTML = html;
+
+  // 지역 고르기: 전체 순위에서 고른 권역만 남기고 위에서 5곳
+  const all = recommend(people);
+  function renderRecs(area) {
+    const list = all.filter(r => area === "전국" || r.place.area === area).slice(0, 5);
+    document.getElementById("recs").innerHTML = list.map(r => {
+      const each = r.each.map((s, i) => `${i + 1}번 ${s >= 0 ? "+" : ""}${s.toFixed(2)}`).join(" · ");
+      return `<li><span class="emoji">${r.place.emoji}</span>
+        <div><b>${r.place.name}</b> <small>${r.place.region}</small><br>
+        <small>최저 점수 ${r.score >= 0 ? "+" : ""}${r.score.toFixed(2)} (${each})</small></div></li>`;
+    }).join("");
+  }
+  document.querySelectorAll(".chip").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".chip").forEach(b => b.classList.remove("on"));
+      btn.classList.add("on");
+      renderRecs(btn.dataset.area);
+    };
+  });
+  renderRecs("전국");
 
   document.getElementById("copy").onclick = async () => {
     const input = document.getElementById("link");

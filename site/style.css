@@ -82,3 +82,8 @@ button.ghost { background: transparent; color: #1f6f5c; border: 1px solid #1f6f5
   .card .emoji { font-size: 48px; }
   .card { min-height: 160px; }
 }
+
+.areas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.chip { margin-top: 0; padding: 6px 14px; font-size: 14px; border-radius: 999px; background: #fff; color: #1f6f5c; border: 1px solid #1f6f5c; }
+.chip:hover { background: #e6f2ee; }
+.chip.on { background: #1f6f5c; color: #fff; }
